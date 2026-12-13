@@ -1,17 +1,21 @@
-// test/test-setup.js (or similar)
-
 const mongoose = require('mongoose');
 
-// Connect to MongoDB
-before(async () => {
-    await mongoose.connect('mongodb://localhost:27017/your_database_name', {
-        useNewUrlParser: true,
-        useUnifiedTopology: true,
-    });
+let dbConnected = false;
+
+before(async function () {
+  this.timeout(5000);
+  const mongoUri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/your_database_name';
+  try {
+    await mongoose.connect(mongoUri, { serverSelectionTimeoutMS: 1500 });
+    dbConnected = true;
+  } catch (err) {
+    console.warn(`Skipping MongoDB connection in test setup (${err.message})`);
+  }
 });
 
-// Close MongoDB connection
-after(async () => {
+after(async function () {
+  this.timeout(5000);
+  if (dbConnected || mongoose.connection.readyState !== 0) {
     await mongoose.connection.close();
+  }
 });
-

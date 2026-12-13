@@ -37,10 +37,7 @@ const mongoose = require('mongoose');
 const MONGODB_URI = 'mongodb://localhost:27017/mydatabase';
 
 // Connect to MongoDB
-mongoose.connect(MONGODB_URI, {
-  useNewUrlParser: true,
-  useUnifiedTopology: true,
-});
+mongoose.connect(MONGODB_URI);
 const db = mongoose.connection;
 
 // Check MongoDB connection
@@ -278,10 +275,7 @@ app.get('/admin/dashboard', isAdmin, (req, res) => {
 });
 
 const mongoose = require('mongoose');
-mongoose.connect('mongodb://localhost/myapp', {
-    useNewUrlParser: true,
-    useUnifiedTopology: true
-});
+mongoose.connect('mongodb://localhost/myapp');
 
 const userSchema = new mongoose.Schema({
     username: String,
