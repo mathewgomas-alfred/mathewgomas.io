@@ -167,12 +167,14 @@ $( "select#language-selector-container" ).change(function() {
 	if (languageCodeFromURL == selectedLanguage ) {
 		// do nothing. we haven't changed languages
 	} else {
-		// if they are different, change the URL to the new language directory		
-		var url = window.location.toString();
-		window.location = url.replace("/" + languageCodeFromURL + "/", "/" + selectedLanguage + "/");
-
-		var locationChangeLocation = window.location;
-		console.log("new location: " + locationChangeLocation);
+		// Validate language codes against a strict allowlist before updating path
+		var langPattern = /^[a-z]{2}(-[a-zA-Z]{2})?$/;
+		if (langPattern.test(selectedLanguage) && langPattern.test(languageCodeFromURL)) {
+			var currentPath = window.location.pathname;
+			var updatedPath = currentPath.replace("/" + languageCodeFromURL + "/", "/" + selectedLanguage + "/");
+			window.location.assign(updatedPath);
+			console.log("new location: " + updatedPath);
+		}
 	}
 
 });
