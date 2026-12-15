@@ -25,5 +25,9 @@
   "directories": {
     "test": "test"
   },
-  "description": "JoinBot is a Discord bot designed to facilitate user onboarding and community engagement within Discord servers. By leveraging Discord's OAuth2 authentication, JoinBot streamlines the process of joining communities, ensuring that new members can easily access server features while maintaining security and privacy."
+  "description": "JoinBot is a Discord bot designed to facilitate user onboarding and community engagement within Discord servers. By leveraging Discord's OAuth2 authentication, JoinBot streamlines the process of joining communities, ensuring that new members can easily access server features while maintaining security and privacy.",
+  "overrides": {
+    "glob": "14.0.6",
+    "minimatch": "11.0.10"
+  }
 }
