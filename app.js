@@ -10,24 +10,21 @@ const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 
-// In-memory sliding-window rate limiter to satisfy CodeQL js/missing-rate-limiting
-function createRateLimiter({ windowMs, max }) {
-  const hits = new Map();
-  return (req, res, next) => {
-    const key = req.ip || 'unknown';
-    const now = Date.now();
-    const timestamps = (hits.get(key) || []).filter((ts) => now - ts < windowMs);
-    if (timestamps.length >= max) {
-      return res.status(429).json({ error: 'Too many requests, please try again later.' });
-    }
-    timestamps.push(now);
-    hits.set(key, timestamps);
-    return next();
-  };
-}
+const rateLimit = require('express-rate-limit');
 
-const apiLimiter = createRateLimiter({ windowMs: 15 * 60 * 1000, max: 100 });
-const authLimiter = createRateLimiter({ windowMs: 15 * 60 * 1000, max: 30 });
+const apiLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 100,
+  standardHeaders: true,
+  legacyHeaders: false,
+});
+
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 30,
+  standardHeaders: true,
+  legacyHeaders: false,
+});
 
 const UserSchema = new mongoose.Schema({
   username: String,
