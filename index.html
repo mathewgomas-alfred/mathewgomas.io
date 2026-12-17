@@ -214,7 +214,44 @@
     </header>
 
     <main>
-        <section class="card">
+        <section class="card" id="joinbot-service">
+            <h2>Production Service: JoinBot (<code>joinbot-service</code>)</h2>
+            <p>A production-hardened Discord OAuth2 API and gateway bot service—featuring CSRF-protected sessions, Redis-backed state, Semgrep static security checks, and automated daily repository mirroring to a private backup repo.</p>
+
+            <div class="badge-row">
+                <span class="badge badge-green">Semgrep CI Green</span>
+                <span class="badge">Express 5</span>
+                <span class="badge">Discord.js v14</span>
+                <span class="badge">Redis (noeviction)</span>
+                <span class="badge">Zod &amp; Helmet</span>
+                <span class="badge">Vitest</span>
+                <span class="badge">Render &amp; GitHub Actions</span>
+            </div>
+
+            <div class="grid-2">
+                <div class="subcard">
+                    <h3>OAuth2 &amp; Session Security</h3>
+                    <p>CSRF state validation with CSPRNG tokens, <code>HttpOnly</code>/<code>Secure</code>/<code>SameSite=Lax</code> cookies, cross-site mutation blocking, Helmet headers, and Zod payload validation.</p>
+                </div>
+                <div class="subcard">
+                    <h3>Hardened CI/CD &amp; Supply Chain</h3>
+                    <p>Pinned GitHub Action SHAs, automated Semgrep static analysis, ESLint checks, and 7/7 Vitest security baseline tests passing on every push.</p>
+                </div>
+                <div class="subcard">
+                    <h3>Resilient WSL2 Bot Worker</h3>
+                    <p>Custom IPv4 <code>undici</code> Agent with a 30s connect timeout resolving WSL2 DNS latency for reliable <code>discord.js</code> gateway connectivity.</p>
+                </div>
+                <div class="subcard">
+                    <h3>Automated Mirror &amp; Rollback</h3>
+                    <p>Scheduled <code>full-mirror-backup.yml</code> workflow syncing branches and tags daily to a private mirror repo alongside a documented Render rollback runbook.</p>
+                </div>
+            </div>
+
+            <div class="nav-links" style="margin-top: 1.25rem;">
+                <a class="btn btn-primary" href="https://joinbot-service-api.onrender.com/health" target="_blank" rel="noopener noreferrer">Check Live API Health</a>
+                <a class="btn btn-secondary" href="https://github.com/mathewgomas/joinbot-service" target="_blank" rel="noopener noreferrer">View Source on GitHub</a>
+            </div>
+        </section>
             <h2>Featured System: QualityOps (<code>matrix-ready-build-system</code>)</h2>
             <p>A production full-stack platform for release governance, AI quality telemetry, compliance auditing, and FinOps posture analytics—engineered as a pnpm + Turborepo monorepo with end-to-end type safety and automated security gates.</p>
 
